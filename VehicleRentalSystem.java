@@ -21,22 +21,27 @@ class Vehicle {
 
     public void displayInfo(int id) {
         System.out.println(id + ". " + brand + " " + model
-                + " | Daily Rent: " + rentPerDay
+                + " | Daily Rent: Rs. " + rentPerDay
                 + " | Available: " + available);
     }
 }
 
-// Child class: Car
+// Child classes
 class Car extends Vehicle {
-    public Car(String brand, String model, double rentPerDay) {
-        super(brand, model, rentPerDay);
+    public Car(String brand, String model, double rent) {
+        super(brand, model, rent);
     }
 }
 
-// Child class: Bike
 class Bike extends Vehicle {
-    public Bike(String brand, String model, double rentPerDay) {
-        super(brand, model, rentPerDay);
+    public Bike(String brand, String model, double rent) {
+        super(brand, model, rent);
+    }
+}
+
+class Truck extends Vehicle {
+    public Truck(String brand, String model, double rent) {
+        super(brand, model, rent);
     }
 }
 
@@ -50,6 +55,7 @@ public class VehicleRentalSystem {
         vehicles.add(new Car("Toyota", "Corolla", 5000));
         vehicles.add(new Car("Honda", "Civic", 6000));
         vehicles.add(new Bike("Honda", "CD 70", 1000));
+        vehicles.add(new Truck("Hino", "300 Series", 12000));
 
         System.out.println("===== VEHICLE RENTAL SYSTEM =====");
 
@@ -59,28 +65,34 @@ public class VehicleRentalSystem {
 
         System.out.print("\nSelect vehicle number: ");
         int choice = input.nextInt();
+        input.nextLine();
 
         if (choice < 1 || choice > vehicles.size()
                 || !vehicles.get(choice - 1).available) {
             System.out.println("Invalid selection or vehicle unavailable.");
         } else {
+            System.out.print("Enter customer name: ");
+            String name = input.nextLine();
+
+            System.out.print("Enter phone number: ");
+            String phone = input.nextLine();
+
             System.out.print("Enter rental days: ");
             int days = input.nextInt();
 
             if (days <= 0) {
-                System.out.println("Invalid number of days.");
+                System.out.println("Invalid rental days.");
             } else {
                 Vehicle selected = vehicles.get(choice - 1);
 
-                double total = selected.calculateRent(days);
+                Customer customer = new Customer(name, phone);
+                Rental rental = new Rental(customer, selected, days);
+
                 selected.available = false;
 
-                System.out.println("\n===== RENTAL DETAILS =====");
-                System.out.println("Vehicle: " + selected.brand
-                        + " " + selected.model);
-                System.out.println("Rental Days: " + days);
-                System.out.println("Total Rent: Rs. " + total);
-                System.out.println("Vehicle rented successfully!");
+                rental.displayRentalDetails();
+
+                System.out.println("\nVehicle rented successfully!");
             }
         }
 
